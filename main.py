@@ -1,32 +1,26 @@
+from rule.crlf_injection import crlf_injection
+from rule.path_traversal import alias_path_traversal
+from rule.proxy_pass import proxy_pass
+from rule.add_header import add_header_redefinition
+from rule.merge_slashes import merge_slashes_off
+
 import crossplane
 
 
 def parse(path):
     payload = crossplane.parse(path, combine=True)
-    if payload.get("status") != "ok":
-        raise RuntimeError(f"Gagal: {payload.get('errors')}")
+    if payload.get('status') != "ok":
+        raise RuntimeError(f"Failed: {payload.get('errors')}")
     return payload["config"][0]
-
-def directory_listing(nodes, path, output):
-    for node in nodes:
-        if node.get("directive") == "autoindex":
-            args = node.get("args", [])
-            if args and args[0].lower() == "on":
-                output.append({
-                        "rule_id": "RULE-AUTOINDEX-01",
-                        "title": "Directory listing is enabled",
-                        "severity": "MEDIUM",
-                        "file": path,
-                        "line": node.get("line"),
-                })
-        if "block" in node and isinstance(node["block"], list):
-            directory_listing(node["block"], path, output)
-
 
 def scan(path):
     merge = parse(path)
     find = []
-    directory_listing(merge.get("parsed", []), merge.get("file", path), find)
+    crlf_injection(merge.get("parsed", []), merge.get("file", path), find)
+    alias_path_traversal(merge.get("parsed", []), merge.get("file", path), find)
+    proxy_pass(merge.get("parsed", []), merge.get("file", path), find)
+    add_header_redefinition(merge.get("parsed", []), merge.get("file", path), find)
+    merge_slashes_off(merge.get("parsed", []), merge.get("file", path), find)
     return find
 
 if __name__ == "__main__":
