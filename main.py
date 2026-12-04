@@ -3,6 +3,11 @@ from rule.path_traversal import alias_path_traversal
 from rule.proxy_pass import proxy_pass
 from rule.add_header import add_header_redefinition
 from rule.merge_slashes import merge_slashes_off
+from rule.dangerous_root_location import dangerous_root_location
+from rule.missing_map_default_value import missing_map_default_value
+from rule.none_in_valid_referers import none_in_valid_referers
+from rule.exposed_sensitive_paths import exposed_sensitive_paths
+
 
 import crossplane
 
@@ -21,6 +26,10 @@ def scan(path):
     proxy_pass(merge.get("parsed", []), merge.get("file", path), find)
     add_header_redefinition(merge.get("parsed", []), merge.get("file", path), find)
     merge_slashes_off(merge.get("parsed", []), merge.get("file", path), find)
+    dangerous_root_location(merge.get("parsed", []), merge.get("file", path), find)
+    missing_map_default_value(merge.get("parsed", []), merge.get("file", path), find)
+    none_in_valid_referers(merge.get("parsed", []), merge.get("file", path), find)
+    exposed_sensitive_paths(merge.get("parsed", []), merge.get("file", path), find)
     return find
 
 if __name__ == "__main__":
