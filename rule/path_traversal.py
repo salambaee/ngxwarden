@@ -9,9 +9,9 @@ def alias_path_traversal(nodes, path, output, parent_directive=None, parent_args
             if loc_path.endswith("/") and alias_path and not alias_path.endswith("/"):
                 output.append({
                         "rule_id": "RULE-01",
-                        "title": "Directory listing is enabled",
+                        "title": "Alias Path Traversal",
                         "severity": "HIGH",
-                        "file": path,
+                        "file": node.get("file", path),
                         "line": node.get("line"),
                 })
         if "block" in node and isinstance(node["block"], list):

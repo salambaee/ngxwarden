@@ -28,7 +28,7 @@ def missing_map_default_value(nodes, path, output, context=None):
                     "rule_id": "RULE-08",
                     "title": "Missing map Default Value",
                     "severity": "LOW",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "variable": map_var,
                     "context": " -> ".join(current_context),

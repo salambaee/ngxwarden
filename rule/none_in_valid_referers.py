@@ -16,7 +16,7 @@ def none_in_valid_referers(nodes, path, output, context=None):
                     "rule_id": "RULE-09",
                     "title": "none in valid_referers",
                     "severity": "MEDIUM",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "args": args,
                     "context": " -> ".join(current_context),

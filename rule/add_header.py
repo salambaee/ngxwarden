@@ -18,7 +18,7 @@ def add_header_redefinition(nodes, path, output, inherited_has_header=False):
                             "rule_id": "RULE-04",
                             "title": "add_header Redefinition Overrides Inherited Headers",
                             "severity": "MEDIUM",
-                            "file": path,
+                            "file": child.get("file", path),
                             "line": child.get("line"),
                         })
             next_inherited = inherited_has_header or has_local_header

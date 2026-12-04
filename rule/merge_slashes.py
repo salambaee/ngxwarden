@@ -15,7 +15,7 @@ def merge_slashes_off(nodes, path, output, context=None):
                     "rule_id": "RULE-05",
                     "title": "merge_slashes Set To Off",
                     "severity": "MEDIUM",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "context": " -> ".join(context),
                 })

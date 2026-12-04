@@ -1,6 +1,6 @@
 def _has_directive(block_nodes, target_name):
     for child in block_nodes:
-        if child.get("diretive") in target_name:
+        if child.get("directive") in target_name:
             return True
     return False
 
@@ -27,7 +27,7 @@ def missing_root_location(nodes, path, output, context=None):
                     "rule_id": "RULE-06",
                     "title": "Missing root Location",
                     "severity": "MEDIUM",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "context": " -> ".join(current_context),
                 })

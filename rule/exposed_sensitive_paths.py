@@ -43,7 +43,7 @@ def exposed_sensitive_paths(nodes, path, output, context=None):
                     "rule_id": "RULE-10",
                     "title": "Exposed Sensitive Path",
                     "severity": "HIGH",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "location": args[-1],
                     "context": " -> ".join(current_context),

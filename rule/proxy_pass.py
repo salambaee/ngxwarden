@@ -15,7 +15,7 @@ def proxy_pass(nodes, path, output, parent_context=None):
                     "rule_id": "RULE-03",
                     "title": "Potential SSRF via Dynamic proxy_pass",
                     "severity": "HIGH",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "context": " -> ".join(parent_context),
                     "target": target,

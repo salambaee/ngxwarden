@@ -11,7 +11,7 @@ def crlf_injection(nodes, path, output):
                         "rule_id": "RULE-02",
                         "title": "Potential CRLF Injection",
                         "severity": "HIGH",
-                        "file": path,
+                        "file": node.get("file", path),
                         "line": node.get("line"),
                     })
         if "block" in node and isinstance(node["block"], list):

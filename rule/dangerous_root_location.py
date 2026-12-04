@@ -37,7 +37,7 @@ def dangerous_root_location(nodes, path, output, parent_directive=None, parent_a
                     "rule_id": "RULE-07",
                     "title": "Dangerous root Location",
                     "severity": "HIGH",
-                    "file": path,
+                    "file": node.get("file", path),
                     "line": node.get("line"),
                     "location": loc_path,
                     "root": root_path,
